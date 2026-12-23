@@ -1,5 +1,5 @@
 /* QA colours for the POS cart and its loader (tokens measured on the live dev POS Home: /shared/theme-qa.css) */
-html.xy-qa body, html.xy-qa #screen-loading { background: var(--qa-app); color: var(--qa-text); }
+html.xy-qa body, html.xy-qa #screen-loading { background: var(--qa-page); color: var(--qa-text); }
 html.xy-qa .handoff, html.xy-qa .carry small, html.xy-qa .carry > span, html.xy-qa .meta, html.xy-qa .q { color: var(--qa-text-2); }
 html.xy-qa .handoff h1 { color: var(--qa-text); }
 html.xy-qa .big-btn, html.xy-qa .big-btn:hover { background: var(--qa-row); }

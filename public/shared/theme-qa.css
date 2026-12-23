@@ -4,6 +4,7 @@
    Page overrides live in <page>/theme-qa.css and only use these tokens. */
 html.xy-qa {
   --qa-app: #0c0c0f;          /* page background as seen: .page #1d1d26 under the 60% black home layer */
+  --qa-page: #1d1d26;         /* .page background itself; the black layer above exists on Home only, so other screens show this */
   --qa-nav: #393a3d;          /* .navbar (title bar) */
   --qa-chrome: #3c3d3e;       /* .xy-status-bar band */
   --qa-pill: #24262c;         /* .xy-status-bar-label (XY Connect / printer pills), radius 5 */
