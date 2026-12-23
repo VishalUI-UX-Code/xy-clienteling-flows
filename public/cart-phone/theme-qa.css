@@ -1,8 +1,20 @@
-/* QA colours for the phone POS cart (tokens: /shared/theme-qa.css). The Clienteling bag keeps its brand colours. */
+/* QA colours for the phone POS cart, matched to the live dev POS cart (tokens: /shared/theme-qa.css).
+   The Clienteling bag keeps its brand colours. */
 html.xy-qa #s-pos {
-  --bg: var(--qa-page); --secondary: var(--qa-nav); --card: var(--qa-panel); --muted: var(--qa-panel);
-  --border: var(--qa-divider); --input: var(--qa-divider); --input-bg: var(--qa-pill);
-  --primary-text: var(--qa-text); --secondary-text: var(--qa-text-2); --label: var(--qa-text);
-  --link: var(--qa-link); --ios-blue: var(--qa-link); --blue-500: var(--qa-link);
+  --bg: var(--qa-page); --secondary: var(--qa-nav); --card: var(--qa-cart-box); --muted: var(--qa-cart-box);
+  --border: var(--qa-cart-divider); --hairline: var(--qa-cart-divider); --input: var(--qa-cart-line); --input-bg: var(--qa-pill);
+  --primary-text: var(--qa-text); --secondary-text: var(--qa-cart-text-2); --label: var(--qa-cart-heading);
+  --link: var(--qa-link); --ios-blue: #fff; --blue-500: var(--qa-link);
   color: var(--qa-text);
 }
+html.xy-qa #s-pos .cart-date { border-bottom-color: transparent; }
+html.xy-qa #s-pos .cart-date .d { color: var(--qa-cart-text-2); }
+html.xy-qa #s-pos .btn-total { background: var(--qa-cart-pay); }
+html.xy-qa #s-pos .search-input span { color: var(--qa-cart-placeholder); }
+html.xy-qa #s-pos .grp-row .v { color: var(--qa-cart-amount); }
+html.xy-qa #s-pos .scanbox img { filter: brightness(0) invert(1); }
+html.xy-qa #s-pos .from path { stroke: var(--qa-link); }
+html.xy-qa #s-pos .tabbar { background: var(--qa-cart-tabbar); border-top-color: transparent; }
+html.xy-qa #s-pos .tab:not(.on) span { color: var(--qa-cart-tab); }
+html.xy-qa #s-pos .tab:not(.on) img { filter: brightness(0) invert(.5725); }
+html.xy-qa #s-pos .tab.on img { filter: brightness(0) invert(1); }

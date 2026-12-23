@@ -25,4 +25,16 @@ html.xy-qa {
   --qa-pod-icon: #f8f8f9;     /* .xy-icon tile inside pods, radius 8 */
   --qa-pod-title: #1c1c1e;    /* .xy-home-pod-title */
   --qa-pod-shadow: 0 2px 0 #000;
+  /* POS cart screen (stylistdev /cart, measured Dec 23; screenshot colours converted from Display P3 back to sRGB) */
+  --qa-cart-box: #29282e;       /* every card on the cart, both sides */
+  --qa-cart-tabbar: #34353a;
+  --qa-cart-pay: #30d158;
+  --qa-cart-text-2: #ffffff8c;  /* date, store: white 55% */
+  --qa-cart-placeholder: #ffffff85;
+  --qa-cart-heading: #6d6d72;   /* SERVICES, NOTE… */
+  --qa-cart-amount: #dadade;
+  --qa-cart-tab: #929292;       /* inactive tabs; the active tab is white */
+  --qa-cart-line: #434449;      /* under the search bar */
+  --qa-cart-line-scan: #212227;
+  --qa-cart-divider: #ffffff06;
 }

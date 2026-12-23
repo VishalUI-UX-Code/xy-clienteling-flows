@@ -1,4 +1,4 @@
-/* POS cart – Figma 52488:14851. Columns are 60% / 40% (designer's request, Dec 23), fluid to any window. */
+/* POS cart – Figma 52488:14851. Column split measured on the live dev POS cart (Dec 23): 15px side margins, panels 60% / 40% of the rest, 30px gap (taken from the left panel). Verified at 809, 1024, 1280, 1440 and 1920. */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
 body { font-family: "DM Sans", system-ui, sans-serif; font-variation-settings: "opsz" 14; font-size: 16px; line-height: 20px; color: #fafafa; background: #0a0a0a; overflow: hidden; font-synthesis: none; -webkit-font-smoothing: antialiased; }
@@ -29,7 +29,6 @@ button:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
 .gloader[data-state="4"] .ind { transform: rotate(180deg); }
 .gloader[data-state="1"] .i1, .gloader[data-state="2"] .i2, .gloader[data-state="3"] .i2, .gloader[data-state="4"] .i4 { display: block !important; }
 .big-btn { margin-top: 24px; width: 240px; height: 44px; border-radius: 8px; background: #262626; border: 1px solid #ffffff1a; color: #fafafa; font-size: 16px; font-weight: 600; text-align: center; }
-.big-btn:hover { background: #2e2e2e; }
 
 /* Header */
 #screen-cart { display: flex; flex-direction: column; }
@@ -46,9 +45,9 @@ button:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
 .scan { width: 80px; border-left: 1px solid #ffffff1a; display: flex; align-items: center; justify-content: center; }
 
 /* Body */
-.body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 0; display: flex; align-items: flex-start; }
-.left { width: 60%; padding: 0 10px 0 16px; }   /* 10 + 10 = 20px between the panels */
-.right { width: 40%; padding: 0 24px 0 10px; display: flex; flex-direction: column; gap: 24px; }
+.body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 15px; display: flex; gap: 30px; align-items: flex-start; }
+.left { flex: none; width: calc(60% - 30px); }
+.right { flex: none; width: 40%; display: flex; flex-direction: column; gap: 24px; }
 .from { height: 56px; margin-bottom: 12px; padding: 0 16px; border-radius: 10px; background: #171717; display: flex; align-items: center; gap: 8px; font-weight: 500; line-height: 21px; color: #fff; }
 .from span { flex: 1; }
 .edit { height: 32px; padding: 0 10px; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-weight: 400; line-height: 20px; color: #3395ff; white-space: nowrap; }
@@ -68,7 +67,6 @@ button:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
 .right h2 { margin: 0 16px 6px; font-size: 14px; line-height: 18px; font-weight: 400; letter-spacing: .8px; text-transform: uppercase; color: #a3a3a399; }
 .box { background: #171717; border-radius: 8px; overflow: hidden; }
 .box button { width: 100%; }
-.box button:hover { background: #1f1f1f; }
 .box button:focus-visible { outline-offset: -2px; }
 .link { color: #3395ff; }
 .pad { padding: 12px 20px; }
@@ -100,5 +98,5 @@ section:nth-child(2) .pad { padding-left: 20px; }   /* Add Note */
 .r46, .r48, .sel, .tr { padding-bottom: 1px; }
 .r48 img { top: .5px; }
 .sel svg { top: -.5px; }
-@media (max-width: 900px) { .body { flex-direction: column; gap: 24px; } .left, .right { width: 100%; padding: 0 16px; } .nav { gap: 16px; } }
+@media (max-width: 767px) { .body { flex-direction: column; gap: 24px; } .left, .right { width: 100%; } .nav { gap: 16px; } }
 .capture * { transition: none !important; }

@@ -1,14 +1,35 @@
-/* QA colours for the POS cart and its loader (tokens measured on the live dev POS Home: /shared/theme-qa.css) */
+/* QA colours for the POS cart and its loader, matched to the live dev POS cart (tokens: /shared/theme-qa.css) */
 html.xy-qa body, html.xy-qa #screen-loading { background: var(--qa-page); color: var(--qa-text); }
-html.xy-qa .handoff, html.xy-qa .carry small, html.xy-qa .carry > span, html.xy-qa .meta, html.xy-qa .q { color: var(--qa-text-2); }
+html.xy-qa .handoff { color: var(--qa-text-2); }
 html.xy-qa .handoff h1 { color: var(--qa-text); }
-html.xy-qa .big-btn, html.xy-qa .big-btn:hover { background: var(--qa-row); }
-html.xy-qa .top, html.xy-qa .nav { background: var(--qa-nav); }
-html.xy-qa .find { background: var(--qa-pill); }
-html.xy-qa .from, html.xy-qa .card, html.xy-qa .box { background: var(--qa-panel); }
-html.xy-qa .box button:hover { background: #2b2c35; }
-html.xy-qa .right h2 { color: var(--qa-text); }
-html.xy-qa .tax { color: var(--qa-text-2); }
-html.xy-qa .link, html.xy-qa .edit, html.xy-qa .back span, html.xy-qa .tab.on { color: var(--qa-link); }
+html.xy-qa .big-btn { background: var(--qa-row); }
+
+html.xy-qa .top { background: var(--qa-nav); border-bottom-color: transparent; }
+html.xy-qa .date { color: var(--qa-cart-text-2); }
+html.xy-qa .pay { background: var(--qa-cart-pay); color: #fff; }
+html.xy-qa .find { background: var(--qa-pill); border-bottom-color: var(--qa-cart-line); }
+html.xy-qa .scan { border-left-color: var(--qa-cart-line-scan); }
+html.xy-qa .q { color: var(--qa-cart-placeholder); }
+html.xy-qa .q path { stroke: var(--qa-cart-tab); }
+
+/* designer: one card colour on both sides (the dev cart uses #24252d on the left) */
+html.xy-qa .from, html.xy-qa .card, html.xy-qa .box { background: var(--qa-cart-box); }
+html.xy-qa .card, html.xy-qa .bar h1, html.xy-qa .box { color: var(--qa-text); }
+html.xy-qa .carry small, html.xy-qa .carry > span, html.xy-qa .meta, html.xy-qa .meta i, html.xy-qa .tr.tax { color: var(--qa-cart-text-2); }
+html.xy-qa .t .m, html.xy-qa .tr:not(.tax) .m { color: var(--qa-cart-amount); }
+
+html.xy-qa .right h2 { color: var(--qa-cart-heading); }
+html.xy-qa .r46, html.xy-qa .tr:not(:last-child) { box-shadow: inset 0 -1px var(--qa-cart-divider); }
+html.xy-qa .carry, html.xy-qa .item:not(:last-child) { box-shadow: inset 0 -1px var(--qa-cart-divider); }
+html.xy-qa .r48 img { filter: brightness(0) invert(1); }
+
+html.xy-qa .link, html.xy-qa .edit, html.xy-qa .back span { color: var(--qa-link); }
 html.xy-qa .edit path { stroke: var(--qa-link); }
 html.xy-qa .back path { fill: var(--qa-link); }
+
+html.xy-qa .nav { background: var(--qa-cart-tabbar); }
+html.xy-qa .tab { color: var(--qa-cart-tab); }
+html.xy-qa .tab path { fill: var(--qa-cart-tab); }
+html.xy-qa .tab img { filter: brightness(0) invert(.5725); }   /* #929292 */
+html.xy-qa .tab.on { color: #fff; }
+html.xy-qa .tab.on img { filter: brightness(0) invert(1); }
