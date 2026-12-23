@@ -1,0 +1,33 @@
+/* Phone version of Scenario 2. POS cart styles come from /mobile/styles.css, the bag from /shared/bag.css. */
+.screen.under { display: flex; flex-direction: column; z-index: 0; }
+.screen.app-in { z-index: 1; animation: app-in 300ms cubic-bezier(.2,.8,.2,1); }
+@keyframes app-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+.spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 1.1s linear infinite; flex: none; }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+/* Clienteling bag at phone width */
+.s-bag { background: #fff; }
+.bag-sb { flex: none; height: 47px; padding: 13px 18.6px 0 28px; display: flex; justify-content: space-between; color: #000; }
+.bag-sb span { font: 590 17px/22px var(--font); }
+.bag-sb img { margin-top: 6px; }
+.s-bag .xy-bag { flex: 1; min-height: 0; height: auto; border: 0; }
+.s-bag .scroll { scrollbar-width: none; }
+.s-bag .hd { padding: 0 16px; gap: 12px; }
+.s-bag .similar { grid-template-columns: 1fr 1fr; }
+.s-bag .similar img { height: auto; aspect-ratio: 254.75 / 289.5; }
+.s-bag .ft { height: auto; padding-bottom: 38px; }
+.s-bag .btn { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.s-bag .note { margin-top: 12px; }
+.bag-ind { position: absolute; left: 50%; bottom: 8px; width: 139px; height: 5px; margin-left: -69.5px; border-radius: 100px; background: #000; z-index: 2; }
+
+/* POS cart additions */
+#s-pos .from { height: 56px; margin-bottom: -4px; padding: 0 6px 0 16px; background: var(--card); display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; letter-spacing: var(--t14); }
+#s-pos .from b { flex: 1; font-weight: var(--w-med); white-space: nowrap; }
+#s-pos .from button { height: 44px; padding: 0 10px; display: flex; align-items: center; gap: 6px; color: var(--link); white-space: nowrap; }
+#s-pos .prod { padding: 12px 16px; }
+#s-pos .prod:not(:last-child) { padding-bottom: 11px; }
+#s-pos .prod > img { background: #fff; }
+#s-pos .field { width: 100%; }
+#s-pos .sel { justify-content: space-between; }
+#s-pos .grp-row .muted { white-space: nowrap; }
+#s-pos button:focus-visible { outline: 2px solid var(--blue-500); outline-offset: -2px; }

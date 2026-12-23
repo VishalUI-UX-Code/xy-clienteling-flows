@@ -1,4 +1,5 @@
 /* Floating prototype settings (gear, bottom-left). Included on every prototype page; hidden in ?capture=1 mode.
+   SCENARIO: 1 = switch environment from the POS homepage (all pages below); 2 = cart switch (/bag/ ⇄ /pos-cart/, phone: /cart-phone/).
    VERSION: Design | QA — QA = the change-environment flow in the live POS dev app's colours
      (/shared/version.js sets html.xy-qa; only home, phone and clienteling have a QA version).
      Switching reloads the same page + screen with ?version=design|qa.
@@ -13,8 +14,9 @@
 
   var path = location.pathname.replace(/index\.html$/, '');
   var hash = (location.hash || '').slice(1);
-  var isPhone = /^\/(phone|mobile)\//.test(path);
-  var hasQA = /^\/(home|phone|clienteling)\//.test(path);   // pages with a QA version
+  var isPhone = /^\/(phone|mobile|cart-phone)\//.test(path);
+  var isS2 = /^\/(bag|pos-cart|cart-phone)\//.test(path);             // Scenario 2 pages
+  var hasQA = /^\/(home|phone|clienteling|bag|pos-cart|cart-phone)\//.test(path);   // pages with a QA version
   var isQA = hasQA && document.documentElement.classList.contains('xy-qa');
   function keep(url) { return window.xyKeepVersion ? window.xyKeepVersion(url) : url; }
 
@@ -25,7 +27,17 @@
     return location.pathname + '?' + q.join('&') + location.hash;
   }
 
+  // Scenario 2 always starts from the original Clienteling bag
+  function scenarioUrl(n) {
+    if (n === '2') { try { sessionStorage.removeItem('xyBag'); localStorage.removeItem('xyPosCart'); } catch (e) {} return isPhone ? '/cart-phone/#bag' : '/bag/'; }
+    return isPhone ? '/phone/#home' : '/home/#home';
+  }
+
   function counterpart(target) {
+    if (isS2) {
+      if (target === 'phone') return '/cart-phone/' + (path.indexOf('/pos-cart/') === 0 ? '#pos' : '#bag');
+      return hash === 'pos' ? '/pos-cart/#cart' : '/bag/';
+    }
     if (target === 'phone') {
       if (path.indexOf('/desktop/') === 0) return '/mobile/' + (hash ? '#' + hash : '#cart');
       if (path.indexOf('/clienteling/') === 0) return '/phone/#clienteling';
@@ -59,6 +71,8 @@
     '.vs-opt[data-version="qa"][aria-checked="true"]{background:#8c88ff}',
     '.vs-opt:disabled{color:#525252;cursor:not-allowed}',
     '.vs-opt .vs-dot{width:8px;height:8px;border-radius:50%;flex:none}',
+    '.vs-root svg{stroke:none}',
+    '.vs-root p{white-space:normal}',
     '.vs-note{margin:10px 2px 0;font-size:12px;font-weight:400;line-height:1.35;color:#a3a3a3}',
     '.vs-link{display:block;margin:8px 2px 0;font-size:12px;font-weight:400;color:#93c5fd;text-decoration:none}',
     '.vs-link:hover{text-decoration:underline}',
@@ -77,19 +91,25 @@
   root.className = 'vs-root';
   root.innerHTML =
     '<div class="vs-panel" id="vsPanel" role="dialog" aria-label="Prototype view" hidden>' +
+      '<p class="vs-head" id="vsScHead">Scenario</p>' +
+      '<div class="vs-seg" role="radiogroup" aria-labelledby="vsScHead">' +
+        '<button class="vs-opt" type="button" role="radio" data-scenario="1" aria-checked="' + !isS2 + '" title="Switch from the POS homepage to Clienteling">Scenario 1</button>' +
+        '<button class="vs-opt" type="button" role="radio" data-scenario="2" aria-checked="' + isS2 + '" title="Send a Clienteling bag to the POS cart and back">Scenario 2</button>' +
+      '</div>' +
+      '<p class="vs-note">' + (isS2 ? 'Clienteling bag to POS cart, and back.' : 'POS homepage to Clienteling.') + '</p>' +
       '<p class="vs-head" id="vsVerHead">Version</p>' +
       '<div class="vs-seg" role="radiogroup" aria-labelledby="vsVerHead">' +
         '<button class="vs-opt" type="button" role="radio" data-version="design" aria-checked="' + !isQA + '">' + dotD + 'Design</button>' +
         '<button class="vs-opt" type="button" role="radio" data-version="qa" aria-checked="' + isQA + '"' +
           (hasQA ? '' : ' disabled aria-disabled="true" aria-describedby="vsQaNote" title="QA colours cover the change-environment flow"') + '>' + dotQ + 'QA</button>' +
       '</div>' +
-      (hasQA ? '' : '<p class="vs-note" id="vsQaNote">QA colours cover the change-environment flow.</p>') +
+      (hasQA ? '' : '<p class="vs-note" id="vsQaNote">' + 'QA colours cover the change-environment flow.' + '</p>') +
       '<p class="vs-head" id="vsDevHead">Device</p>' +
       '<div class="vs-seg" role="radiogroup" aria-labelledby="vsDevHead">' +
         '<button class="vs-opt" type="button" role="radio" data-view="desktop" aria-checked="' + !isPhone + '">' + monitor + 'Desktop</button>' +
         '<button class="vs-opt" type="button" role="radio" data-view="phone" aria-checked="' + isPhone + '">' + phone + 'Phone</button>' +
       '</div>' +
-      '<p class="vs-note">Both switches keep the current screen.</p>' +
+      '<p class="vs-note">Version and Device keep the current screen.</p>' +
       '<a class="vs-link" href="/all.html">All prototype screens →</a>' +
     '</div>' +
     '<button class="vs-fab" type="button" aria-label="Prototype settings" aria-expanded="false" aria-controls="vsPanel" title="Prototype settings">' + gear + '</button>';
@@ -107,7 +127,8 @@
       e.stopPropagation();
       var opt = e.target.closest('.vs-opt');
       if (!opt || opt.disabled || opt.getAttribute('aria-checked') === 'true') return;
-      if (opt.hasAttribute('data-version')) location.href = versionUrl(opt.getAttribute('data-version'));
+      if (opt.hasAttribute('data-scenario')) location.href = keep(scenarioUrl(opt.getAttribute('data-scenario')));
+      else if (opt.hasAttribute('data-version')) location.href = versionUrl(opt.getAttribute('data-version'));
       else location.href = keep(counterpart(opt.getAttribute('data-view')));
     });
     document.addEventListener('click', function () { if (!panel.hidden) setOpen(false); });

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e1e1e">
+<title>Phone – Clienteling bag to POS cart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600&display=block" rel="stylesheet">
+<link rel="stylesheet" href="/shared/iphone.css?v=2">
+<link rel="stylesheet" href="/mobile/styles.css?v=8s">
+<link rel="stylesheet" href="/shared/bag.css?v=1">
+<link rel="stylesheet" href="styles.css?v=1">
+<script src="/shared/version.js?v=2"></script>
+<link rel="stylesheet" href="/shared/theme-qa.css?v=4">
+<link rel="stylesheet" href="theme-qa.css?v=1">
+<script>if (/[?&]capture=1(&|$)/.test(location.search)) document.documentElement.classList.add('capture');</script>
+</head>
+<body>
+<div class="iphone-stage">
+<div class="iphone-fit">
+<div class="iphone">
+  <span class="iphone-btn action"></span><span class="iphone-btn vol-up"></span><span class="iphone-btn vol-down"></span><span class="iphone-btn power"></span>
+  <div class="iphone-screen phone" id="phone">
+
+  <!-- 1. Clienteling app: the desktop bag (Figma 52488:14755) at phone width -->
+  <section class="screen s-bag" id="s-bag" aria-label="Clienteling shopping bag">
+    <div class="bag-sb" aria-hidden="true"><span>9:41</span><img src="/clienteling/assets/statusbar-right.svg" width="77.4" height="13" alt=""></div>
+    <div class="xy-bag">
+      <header class="hd">
+        <button class="ib" type="button" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+        <h1>Shopping bag</h1>
+        <button class="ib" type="button" aria-label="Transfer bag"><svg width="26" height="26" viewBox="0 0 24 24" class="thin"><path d="M8.5 7.5V6a3.5 3.5 0 0 1 7 0v1.5"/><path d="M5 7.5h14v12.3a1.7 1.7 0 0 1-1.7 1.7H6.7A1.7 1.7 0 0 1 5 19.8z"/><path d="M9 13.5v3h6.5"/><path d="M13.5 14.5l2 2-2 2"/></svg></button>
+      </header>
+      <main class="scroll">
+        <div class="client"><span>Client</span><button type="button"><u id="bagClient"></u><svg width="16" height="16" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
+        <ul class="items" id="bagItems" aria-label="Bag items" aria-live="polite"></ul>
+        <button class="sim-h" id="simToggle" type="button" aria-expanded="true" aria-controls="similar"><span>Similar products</span><svg width="16" height="16" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg></button>
+        <ul class="similar" id="similar"></ul>
+      </main>
+      <footer class="ft">
+        <div class="btns"><button class="btn" type="button">Back to Catalog</button><button class="btn dark" id="send" type="button">Send to POS</button></div>
+        <p class="note"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Final price will be calculated in POS with discount and promotions (If applicable)</p>
+      </footer>
+    </div>
+    <div class="bag-ind" aria-hidden="true"></div>
+  </section>
+
+  <!-- 2. POS app: the phone cart (Figma 39802:44193) with the Clienteling row from the desktop cart (52488:14851) -->
+  <section class="screen cart" id="s-pos" aria-label="POS cart">
+    <div class="cart-head">
+      <div class="sb" aria-hidden="true"><div class="sb-time">9:41</div><img src="/mobile/assets/status-icons.svg" alt=""></div>
+      <div class="cart-nav"><div class="ctl"><img src="/mobile/assets/menu.svg" alt=""></div><div class="ctl"><img src="/mobile/assets/more-horiz.svg" alt=""></div><div class="ttl" id="posClient"></div></div>
+      <div class="cart-date"><div class="d"><span>Tuesday</span><span>November 2nd 2026</span></div><button class="btn-total" type="button" aria-label="Pay 0,00 €">0,00 €</button></div>
+    </div>
+    <div class="search-bar"><div class="search-input"><img src="/mobile/assets/search.svg" alt=""><span>Enter or Scan Barcode</span></div><div class="search-scan"><img src="/mobile/assets/barcode.svg" alt=""></div></div>
+    <div class="cart-scroll"><div class="cart-body">
+      <div class="from"><img src="/pos-cart/assets/tile-groups.svg" width="28" height="28" alt=""><b>Bag from Clienteling</b><button id="edit" type="button"><span>Edit in Clienteling</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 13.5L13.5 4.5M13.5 11.8125V4.5H6.1875" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="list"><div class="list-head"><div class="l"><b>Carry Out</b><span>XY Palermo Via Roma</span></div><div class="r" id="posCount"></div></div><div id="posItems"></div></div>
+      <div class="sec"><div class="sec-label">SERVICE</div><button class="field" type="button"><span class="t link">Add Service</span></button></div>
+      <div class="sec"><div class="sec-label">NOTES</div><button class="field" type="button"><span class="t link">Add Note</span></button></div>
+      <div class="sec"><div class="sec-label">DISCOUNTS AND PROMOS</div><div class="grp-field"><div class="grp-row"><span class="t link">Coupon Discount</span></div><div class="grp-row"><span class="t link">Add Discount</span><span class="scanbox"><img src="/mobile/assets/barcode-small.svg" alt=""></span></div></div></div>
+      <div class="sec"><div class="sec-label">OMNICHANNEL REASON</div><button class="field sel" type="button"><span class="t">Select Reason</span><img src="/mobile/assets/chevron-down.svg" width="20" height="20" alt=""></button></div>
+      <div class="grp-field"><div class="grp-row"><span class="t">Subtotals</span><span class="v">0,00 €</span></div><div class="grp-row"><span class="t">Discounts</span><span class="v">$0.00</span></div><div class="grp-row"><span class="t">Shipping</span><span class="v">$0.00</span></div><div class="grp-row"><span class="t muted">***Taxes of 55.47 € are included***</span></div><div class="grp-row"><span class="t">Total</span><span class="v">0,00 €</span></div><div class="grp-row"><span class="t">Paid</span><span class="v">$0.00</span></div><div class="grp-row"><span class="t">Due</span><span class="v">0,00 €</span></div></div>
+    </div></div>
+    <div class="tabbar"><div class="tabs"><div class="tabs-row"><div class="tab on"><img src="/mobile/assets/tab-sales.svg" alt=""><span>Sales</span></div><div class="tab"><img src="/mobile/assets/tab-returns.svg" alt=""><span>Returns</span></div><div class="tab"><img src="/mobile/assets/tab-products.svg" alt=""><span>Products</span></div><div class="tab"><img src="/mobile/assets/tab-more.svg" alt=""><span>More</span></div></div></div><div class="home-ind cart"></div></div>
+  </section>
+
+  <div class="iphone-island"></div>
+  </div>
+</div>
+</div>
+<div class="iphone-foot"><p class="iphone-caption" id="caption"></p></div>
+</div>
+<script src="/shared/iphone.js?v=1"></script>
+<script src="/shared/cart-data.js?v=1"></script>
+<script src="/shared/bag-ui.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script src="/shared/view-switch.js?v=6"></script>
+</body>
+</html>

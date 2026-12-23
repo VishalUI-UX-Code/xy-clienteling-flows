@@ -1,0 +1,8 @@
+/* QA colours for the phone POS cart (tokens: /shared/theme-qa.css). The Clienteling bag keeps its brand colours. */
+html.xy-qa #s-pos {
+  --bg: var(--qa-app); --secondary: var(--qa-nav); --card: var(--qa-panel); --muted: var(--qa-panel);
+  --border: var(--qa-divider); --input: var(--qa-divider); --input-bg: var(--qa-pill);
+  --primary-text: var(--qa-text); --secondary-text: var(--qa-text-2); --label: var(--qa-text);
+  --link: var(--qa-link); --ios-blue: var(--qa-link); --blue-500: var(--qa-link);
+  color: var(--qa-text);
+}

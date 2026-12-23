@@ -1,0 +1,58 @@
+/* Clienteling shopping bag – Figma 52488:14755. Scoped to .xy-bag, used by /bag/ (desktop) and /cart-phone/. */
+.xy-bag {
+font-family: "GA", "Jost", "Futura", system-ui, sans-serif; font-size: 14.5px; font-weight: 400; line-height: 21.75px; letter-spacing: normal; color: #000; background: #fff;
+& * { box-sizing: border-box; }
+& p { white-space: normal; }
+& button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+& ul { list-style: none; }
+& img { display: block; }
+& svg { display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+& svg.thin { stroke-width: 1.5; }
+& button:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+& { width: 100%; max-width: 1024px; height: 100%; margin: 0 auto; border: solid #f0f0f0; border-width: 0 1px; display: flex; flex-direction: column; }
+
+& .hd { flex: none; height: 56px; padding: 0 20px; display: flex; align-items: center; gap: 20px; border-bottom: 1px solid #ebebeb; }
+& .hd h1 { flex: 1; font-size: 17px; line-height: 25.5px; font-weight: 400; letter-spacing: .68px; text-transform: uppercase; }
+& .scroll { flex: 1; min-height: 0; overflow-y: auto; }
+& .client { height: 74.5px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ebebeb; font-size: 17px; line-height: 25.5px; }
+& .client > span { color: #8e8e93; }
+& .client button { display: flex; align-items: center; gap: 12px; }
+& .client u { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+& .item { display: flex; min-height: 173px; border-bottom: 1px solid #ebebeb; }
+& .item .ph { flex: none; width: 105px; background: #f7f7f7; position: relative; }
+& .item .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+& .item .d { flex: 1; padding: 14px 14px 17px; }
+& .brand { font-size: 14px; line-height: 21px; color: #8e8e93; }
+& .name { margin-top: 4px; line-height: 19.6px; text-transform: uppercase; }
+& .price { margin: 6px 0; }
+& .attr + .attr { margin-top: 4px; }
+& .attr b { font-weight: 600; }
+& .qty { margin-top: 19px; margin-left: -8px; display: flex; align-items: center; height: 21.75px; }
+& .qty button { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+& .qty button:hover { background: #f2f2f2; }
+& .qty span { width: 40px; text-align: center; }
+& .empty { padding: 56px 16px; text-align: center; color: #8e8e93; border-bottom: 1px solid #ebebeb; }
+
+& .sim-h { width: 100%; height: 65.5px; margin-top: 10px; padding: 0 16px; background: #f2f2f2; display: flex; align-items: center; justify-content: space-between; font-size: 17px; line-height: 25.5px; }
+& .sim-h svg { transition: transform .15s ease; }
+& .sim-h[aria-expanded="false"] svg { transform: rotate(180deg); }
+& .similar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #f0f0f0; border-bottom: 1px solid #f0f0f0; }
+& .similar[hidden] { display: none; }
+& .similar li { background: #fff; }
+& .similar img { width: 100%; height: 289.5px; object-fit: cover; background: #f7f7f7; }
+& .similar .i { padding: 14px 16px 16px; }
+& .similar .name { margin-top: 6px; }
+& .similar .p { min-height: 21.75px; margin-top: 6px; }
+& .similar .add { margin-top: 6px; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+& .ft { flex: none; height: 141px; padding: 16px; border-top: 1px solid #f0f0f0; background: #fff; }
+& .btns { display: flex; gap: 12px; }
+& .btn { flex: 1; height: 48px; border: 1px solid #000; font-size: 16px; line-height: 24px; text-align: center; transition: background-color .12s ease; }
+& .btn:hover { background: #f7f7f7; }
+& .btn.dark { background: #000; color: #fff; }
+& .btn.dark:hover { background: #262626; }
+& .btn:disabled { background: #d9d9d9; border-color: #d9d9d9; color: #fff; cursor: not-allowed; }
+& .note { margin-top: 16px; min-height: 44px; padding: 6px 16px; background: #f2f2f2; display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 19.25px; }
+}
+@media (max-width: 700px) { .xy-bag .similar { grid-template-columns: repeat(2, 1fr); } }

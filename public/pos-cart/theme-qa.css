@@ -1,0 +1,14 @@
+/* QA colours for the POS cart and its loader (tokens measured on the live dev POS Home: /shared/theme-qa.css) */
+html.xy-qa body, html.xy-qa #screen-loading { background: var(--qa-app); color: var(--qa-text); }
+html.xy-qa .handoff, html.xy-qa .carry small, html.xy-qa .carry > span, html.xy-qa .meta, html.xy-qa .q { color: var(--qa-text-2); }
+html.xy-qa .handoff h1 { color: var(--qa-text); }
+html.xy-qa .big-btn, html.xy-qa .big-btn:hover { background: var(--qa-row); }
+html.xy-qa .top, html.xy-qa .nav { background: var(--qa-nav); }
+html.xy-qa .find { background: var(--qa-pill); }
+html.xy-qa .from, html.xy-qa .card, html.xy-qa .box { background: var(--qa-panel); }
+html.xy-qa .box button:hover { background: #2b2c35; }
+html.xy-qa .right h2 { color: var(--qa-text); }
+html.xy-qa .tax { color: var(--qa-text-2); }
+html.xy-qa .link, html.xy-qa .edit, html.xy-qa .back span, html.xy-qa .tab.on { color: var(--qa-link); }
+html.xy-qa .edit path { stroke: var(--qa-link); }
+html.xy-qa .back path { fill: var(--qa-link); }
