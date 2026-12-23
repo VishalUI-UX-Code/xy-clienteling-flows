@@ -222,3 +222,58 @@ html.phone .app-open { animation: cl-app-open 300ms cubic-bezier(.2,.8,.2,1) bot
 html:not(.capture):not(.phone) .hdr { padding-top: 24px; }   /* designer: 24px above "Welcome, Admin120" on desktop */
 html:not(.capture) .store span { letter-spacing: 0; }
 html:not(.capture):not(.phone) .view-all { margin-right: 0; }
+
+/* ================= DESKTOP HOME (designer's request, Dec 23) =================
+   Dimensions measured on the live Clienteling homepage at 1280x800, where a screenshot pixel is a CSS pixel:
+   column 1024 centred (hairline sides), 16px side padding, four 5:7 cards 10px apart, 70px Shopping Bag, 65px navbar.
+   Capture (Figma 390x844) and phone mode keep the mobile layout. */
+@media (min-width: 640px) {
+  html:not(.capture):not(.phone) {
+    & body, & #screen-home { background: #fff; }
+    & .app { box-sizing: border-box; width: 100%; max-width: 1024px; border-color: #f2f2f2; }
+
+    & .hdr { height: 74px; padding: 4px 16px 0; }
+    & .who { gap: 0; }
+    & .welcome { height: 28px; gap: 6px; }
+    & .welcome span { width: auto; font-family: var(--ga); font-weight: 500; font-size: 22px; line-height: 28px; letter-spacing: .1px; }
+    & .welcome img { width: 16px; height: 16px; content: url(assets/d-arrow.svg); }
+    & .store { height: 22px; margin-top: 4px; }
+    & .store span { font-size: 15px; line-height: 22px; letter-spacing: .53px; }
+    & .store img { width: 14px; height: 14px; content: url(assets/d-chevron.svg); }
+    & .hdr-actions { gap: 12px; padding-top: 4px; }
+    & .bell, & .search { width: 20px; height: 20px; overflow: visible; }
+    & .bell .frame { content: url(assets/d-bell.svg); }
+    & .bell .v1, & .bell .v2 { display: none; }
+    & .search img { width: 20px; height: 20px; content: url(assets/d-search.svg); }
+
+    & .quick { padding: 0 16px; margin-top: 0; }
+    & .qa { height: 70px; padding: 0; flex-direction: column; gap: 6px; }
+    & .qa img { content: url(assets/d-bag.svg); }
+    & .qa span { font-family: var(--ga); font-weight: 600; font-size: 11px; line-height: 16px; letter-spacing: 2.4px; margin-right: -2.4px; }
+
+    & .actions { margin-top: 16px; gap: 0; }
+    & .al-head { height: 31px; padding: 0 16px 10px; }
+    & .al-title img { display: none; }
+    & .al-title h2 { top: -1px; font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: 1px; }
+    & .view-all { top: 0; font-size: 13px; letter-spacing: .15px; text-decoration: none; background: linear-gradient(#000, #000) 0 100% / 100% 1px no-repeat; line-height: 17px; }
+    & .carousel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 0 16px 16px; overflow: visible; cursor: default; }
+    & .al-card { width: auto; height: auto; aspect-ratio: 5 / 7; padding: 14px; }
+    /* photo crops and shading fitted to the live cards (percent of the card, so they scale with it) */
+    & .al-card > img { inset: auto; object-fit: fill; filter: grayscale(1); }
+    & .al-card:nth-child(1) > img { width: 150%; height: 133.93%; left: -25%; top: -16.96%; }
+    & .al-card:nth-child(2) > img { width: 148%; height: 132.14%; left: -23.75%; top: -16.37%; }
+    & .al-card:nth-child(3) > img { width: 151.31%; height: 119.64%; left: -25.83%; top: -9.52%; }
+    & .al-card.c4 > img { width: 151.79%; height: 133.04%; left: -25.83%; top: -2.98%; object-fit: fill; }
+    & .al-card .shade { background: linear-gradient(to bottom, #00000038, #00000061 30%, #00000075 43%, #000000a1 57%, #000000c4 71%, #000000db 82%, #000000e6); }
+    & .al-card .t { font-weight: 600; font-size: 12px; line-height: 15px; letter-spacing: .7px; white-space: nowrap; }
+    & .al-card .n { font-weight: 300; font-size: 11px; line-height: 16px; letter-spacing: .5px; margin-top: 4px; }
+
+    & .navbar { height: 66px; padding: 0 32px; gap: 0; border-top-color: #f0f0f0; }
+    & .navbar .ic { flex: 1 0 0; height: 100%; }
+    & .navbar .ic img { width: 24px; height: 24px; }
+    & .navbar .ic:nth-child(1) img { content: url(assets/d-nav-home.svg); }
+    & .navbar .ic:nth-child(2) img { content: url(assets/d-nav-clients.svg); }
+    & .navbar .ic:nth-child(3) img { content: url(assets/d-nav-book.svg); }
+    & .navbar .ic::before { inset: 14px calc(50% - 24px); }
+  }
+}
