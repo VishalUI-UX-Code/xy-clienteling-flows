@@ -1,4 +1,4 @@
-# XY POS Prototype
+# XY Clienteling Flows
 
 Clickable HTML/CSS/JS prototypes built 1:1 from the POS Works Figma file. The site opens on the desktop POS homepage. A floating settings button at the bottom left has three switches:
 

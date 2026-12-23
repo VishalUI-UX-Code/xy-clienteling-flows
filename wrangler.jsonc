@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "pos-payment-flow-prototype",
+  "name": "xy-clienteling-flows",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
